@@ -1,0 +1,17 @@
+# Local Toolshop clone made by docker/start-toolshop.sh
+.toolshop/
+
+# Run output
+performance/results/
+accessibility/node_modules/
+accessibility/reports/
+security/zap/reports/
+lighthouse/reports/
+.lighthouseci/
+jmeter.log
+*.jtl
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,105 @@
+name: Performance
+
+# Push: short smoke load (5 users, 60 s) as a regression gate on the plans and thresholds.
+# Manual: full load, stress or spike runs with your own sizes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'performance/**'
+      - '.github/workflows/performance.yml'
+  workflow_dispatch:
+    inputs:
+      test_type:
+        description: 'Plan to run'
+        type: choice
+        options: [load, stress, spike]
+        default: load
+      users:
+        description: 'load: users | stress: users per step | spike: spike users'
+        default: '50'
+      duration:
+        description: 'load/spike: total seconds | stress: seconds per step'
+        default: '600'
+      extra_props:
+        description: 'Extra JMeter properties, e.g. -Jrampup=60 -Jbaseline_users=20'
+        default: ''
+
+concurrency:
+  group: performance-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  JMETER_VERSION: '5.6.3'
+
+jobs:
+  jmeter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache JMeter
+        id: jmeter-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/jmeter
+          key: jmeter-${{ env.JMETER_VERSION }}
+
+      - name: Install JMeter
+        if: steps.jmeter-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL "https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz" -o jmeter.tgz
+          mkdir -p ~/jmeter
+          tar xzf jmeter.tgz -C ~/jmeter --strip-components=1
+
+      - name: Start Toolshop
+        run: bash docker/start-toolshop.sh
+
+      - name: Smoke load test
+        if: github.event_name == 'push'
+        run: |
+          JMETER="$HOME/jmeter/bin/jmeter" bash performance/scripts/run-test.sh load \
+            -Jusers=5 -Jrampup=10 -Jduration=60 -Jthink_min_ms=500 -Jthink_range_ms=500
+
+      - name: ${{ inputs.test_type }} test
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TEST_TYPE: ${{ inputs.test_type }}
+          USERS: ${{ inputs.users }}
+          DURATION: ${{ inputs.duration }}
+          EXTRA_PROPS: ${{ inputs.extra_props }}
+        run: |
+          case "$TEST_TYPE" in
+            load)   PROPS="-Jusers=$USERS -Jduration=$DURATION" ;;
+            stress) PROPS="-Jstep_users=$USERS -Jstep_duration=$DURATION" ;;
+            spike)  PROPS="-Jspike_users=$USERS -Jduration=$DURATION" ;;
+          esac
+          # Only -Jname=value tokens are passed on from the free-text input.
+          for p in $EXTRA_PROPS; do
+            [[ "$p" =~ ^-J[A-Za-z0-9_.]+=[A-Za-z0-9_./:-]*$ ]] && PROPS="$PROPS $p" || echo "Ignoring '$p'"
+          done
+          # shellcheck disable=SC2086
+          JMETER="$HOME/jmeter/bin/jmeter" bash performance/scripts/run-test.sh "$TEST_TYPE" $PROPS
+
+      - name: API container stats
+        if: always()
+        run: docker stats --no-stream
+
+      - name: Upload results and dashboard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jmeter-${{ inputs.test_type || 'smoke' }}-${{ github.run_number }}
+          path: performance/results/latest/
+          if-no-files-found: warn
+          retention-days: 30

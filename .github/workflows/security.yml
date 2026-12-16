@@ -1,0 +1,62 @@
+name: Security
+
+# ZAP baseline (passive) scan and Lighthouse budgets. Weekly, on changes to their config, or on demand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'security/**'
+      - 'lighthouse/**'
+      - '.github/workflows/security.yml'
+  schedule:
+    - cron: '0 3 * * 1'   # Mondays 03:00 UTC
+  workflow_dispatch:
+
+jobs:
+  zap-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Toolshop
+        run: bash docker/start-toolshop.sh
+
+      - name: ZAP baseline scan (UI + API)
+        run: bash security/run-zap-baseline.sh
+
+      - name: Add ZAP summary to job summary
+        if: always()
+        run: cat security/zap/reports/zap-*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Upload ZAP reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-reports-${{ github.run_number }}
+          path: security/zap/reports/
+          retention-days: 30
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Start Toolshop
+        run: bash docker/start-toolshop.sh
+
+      - name: Lighthouse CI
+        run: bash lighthouse/run-lighthouse.sh
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports-${{ github.run_number }}
+          path: lighthouse/reports/
+          retention-days: 30

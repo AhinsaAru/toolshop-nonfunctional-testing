@@ -1,0 +1,58 @@
+# ZAP baseline rule config, passed with -c rules.tsv.
+# Format: <rule id> TAB <IGNORE|WARN|FAIL> TAB (<rule name>)
+# The '#' line above each rule gives the reason for its level. Unlisted rules default to WARN.
+# FAIL breaks the build. Review this file when the app or the target changes.
+#
+# Headers the app should send: a missing one is a real defect.
+# Clickjacking: pages can be framed without X-Frame-Options or CSP frame-ancestors.
+10020	FAIL	(Missing Anti-clickjacking Header)
+# MIME sniffing protection is a one-line server fix with no downside.
+10021	FAIL	(X-Content-Type-Options Header Missing)
+# CSP is the main XSS mitigation for an Angular SPA.
+10038	FAIL	(Content Security Policy (CSP) Header Not Set)
+# A CSP that exists but allows unsafe-inline/unsafe-eval: track, do not block while CSP is being introduced.
+10055	WARN	(CSP)
+# Permissions-Policy hardening, low risk.
+10063	WARN	(Permissions Policy Header Not Set)
+#
+# Information disclosure
+# Stack traces or framework errors in responses leak internals.
+90022	FAIL	(Application Error Disclosure)
+10023	FAIL	(Information Disclosure - Debug Error Messages)
+# Tokens or passwords in URLs end up in logs and Referer headers.
+10024	FAIL	(Information Disclosure - Sensitive Information in URL)
+# Server / X-Powered-By version banners: useful to attackers, but low impact. Report, do not block.
+10036	WARN	(Server Leaks Version Information via "Server" HTTP Response Header Field)
+10037	WARN	(Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s))
+# Minified Angular bundles contain words like "TODO"/"admin"/"user": false positives.
+10027	IGNORE	(Information Disclosure - Suspicious Comments)
+# Product, order and JWT payloads contain Unix timestamps by design: false positives.
+10096	IGNORE	(Timestamp Disclosure - Unix)
+#
+# Cookies (the app is token based, but check anything that sets a cookie)
+10010	FAIL	(Cookie No HttpOnly Flag)
+10054	WARN	(Cookie without SameSite Attribute)
+90033	WARN	(Loosely Scoped Cookie)
+# Local test runs over plain HTTP, so Secure cookies cannot be set here. Re-enable as FAIL against an HTTPS target.
+10011	IGNORE	(Cookie Without Secure Flag)
+#
+# Transport: the local Docker target has no TLS. These are FAIL against any HTTPS environment.
+10035	IGNORE	(Strict-Transport-Security Header Not Set)
+#
+# Auth and cross-origin
+# Basic/Digest auth over the wire would be a real issue.
+10105	FAIL	(Weak Authentication Method)
+# The API sends Access-Control-Allow-Origin: * for the separate UI origin. Public catalogue data is fine,
+# but review whether authenticated endpoints need it.
+10098	WARN	(Cross-Domain Misconfiguration)
+# The API uses JWT bearer tokens, not cookies, so classic CSRF tokens do not apply. Keep visible for forms.
+10202	WARN	(Absence of Anti-CSRF Tokens)
+# Third-party scripts (fonts, CDNs) widen the attack surface: list them in the report.
+10017	WARN	(Cross-Domain JavaScript Source File Inclusion)
+#
+# Caching and informational
+10015	WARN	(Re-examine Cache-control Directives)
+# Informational only: tells the scanner to use the AJAX spider, which run-zap-baseline.sh already does.
+10109	IGNORE	(Modern Web Application)
+# Informational cacheability notes, no risk on their own.
+10049	IGNORE	(Storable and Cacheable Content)

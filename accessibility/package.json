@@ -1,0 +1,20 @@
+{
+  "name": "toolshop-accessibility",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WCAG 2.1 AA checks for Toolshop with Playwright and axe-core",
+  "scripts": {
+    "test": "playwright test",
+    "test:axe": "playwright test tests/axe-pages.spec.ts",
+    "test:keyboard": "playwright test tests/keyboard-nav.spec.ts",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "axe-core": "^4.10.0",
+    "typescript": "^5.7.0"
+  }
+}

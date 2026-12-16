@@ -1,0 +1,7 @@
+# Scripts and data run on Linux runners and in Git Bash: keep LF line endings everywhere.
+*.sh   text eol=lf
+*.py   text eol=lf
+*.tsv  text eol=lf
+*.csv  text eol=lf
+*.jmx  text eol=lf
+*.properties text eol=lf
