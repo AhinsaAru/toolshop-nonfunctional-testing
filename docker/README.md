@@ -49,7 +49,7 @@ Run before every test run so results are comparable. Load tests create carts and
 ZAP posts forms, so data grows between runs.
 
 ```bash
-docker exec -it toolshop-laravel-api-1 php artisan migrate:fresh --seed
+docker exec toolshop-laravel-api-1 php artisan migrate:fresh --seed
 # or, from the .toolshop folder:
 docker compose -f docker-compose.prod.yml exec -T laravel-api php artisan migrate:fresh --seed
 ```
@@ -68,7 +68,7 @@ The customer accounts are in `performance/data/users.csv`. The admin account is 
 ## 5. Useful commands
 
 ```bash
-docker exec -it toolshop-laravel-api-1 tail -f storage/logs/laravel.log   # API errors during a run
+docker exec toolshop-laravel-api-1 tail -f storage/logs/laravel.log   # API errors during a run
 docker stats                                                          # CPU / memory per container during a run
 docker compose -f docker-compose.prod.yml down -v                     # stop and drop volumes
 ```
