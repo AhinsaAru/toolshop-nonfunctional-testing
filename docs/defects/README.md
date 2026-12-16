@@ -16,4 +16,9 @@ Severity: **Critical** (blocks use or a group of users), **High** (major functio
 
 | ID | Title | Severity | Status |
 |---|---|---|---|
-| | | | |
+| [A11Y-001](A11Y-001-password-toggle-no-name.md) | Show-password button has no accessible name | High | Open |
+| [A11Y-002](A11Y-002-sort-select-no-label.md) | Product sort dropdown has no accessible name | High | Open |
+| [A11Y-003](A11Y-003-no-skip-link.md) | No skip link to the main content | Medium | Open |
+| [A11Y-004](A11Y-004-language-button-label-mismatch.md) | Language button's accessible name does not contain its visible text | Medium | Open |
+| [A11Y-005](A11Y-005-invalid-list-markup.md) | Lists contain elements other than list items | Low | Open |
+| [A11Y-006](A11Y-006-filters-toggle-broken-aria-controls.md) | Mobile Filters toggle points to an element that does not exist | Medium | Open |

@@ -40,7 +40,10 @@ const PAGES: PageCase[] = [
     path: '/',
     ready: '[data-test="search-caption"]',
     action: async (page) => {
-      await page.locator('[data-test="search-query"]').fill('hammer');
+      const query = page.locator('[data-test="search-query"]');
+      // On narrow screens the search box sits inside the collapsed Filters panel.
+      if (!(await query.isVisible())) await page.locator('[data-test="filters"]:visible').first().click();
+      await query.fill('hammer');
       await page.locator('[data-test="search-submit"]').click();
     },
   },

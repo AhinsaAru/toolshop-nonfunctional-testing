@@ -16,5 +16,8 @@
     "@types/node": "^22.10.0",
     "axe-core": "^4.10.0",
     "typescript": "^5.7.0"
+  },
+  "overrides": {
+    "playwright-core": "$@playwright/test"
   }
 }
