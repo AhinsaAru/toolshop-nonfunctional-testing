@@ -48,7 +48,7 @@ npm test && npm run report
 ./lighthouse/run-lighthouse.sh        # reports in lighthouse/reports/
 ```
 
-Reseed between runs: `docker exec -it toolshop-laravel-api-1 php artisan migrate:fresh --seed`.
+Reseed between runs: `docker exec toolshop-laravel-api-1 php artisan migrate:fresh --seed`.
 
 ## Performance plans
 
