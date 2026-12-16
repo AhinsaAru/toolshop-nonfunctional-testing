@@ -36,14 +36,21 @@ TOOLSHOP_DIR=../toolshop ./docker/start-toolshop.sh
 | http://localhost:1080                   | MailCatcher (dev compose only) |
 | http://localhost:8000                   | phpMyAdmin, `root`/`root` (dev compose only) |
 
+Container names come from the clone folder name: `./.toolshop` gives `toolshop-laravel-api-1`.
+Check with `docker ps` if you cloned elsewhere. Upstream's README uses `pst-…` names, which only apply to their own setup.
+
+On x86 PCs the `web` (nginx) and `cron` images are pulled as linux/arm64 and run under emulation, with a
+platform warning at start. They work, but every API request goes through `web`, so emulation adds latency
+to load-test results. Note this in the performance report, or rebuild `web` for amd64 (section 6).
+
 ## 3. Reseed (reset the database)
 
 Run before every test run so results are comparable. Load tests create carts and
 ZAP posts forms, so data grows between runs.
 
 ```bash
-docker exec -it pst-laravel-api-1 php artisan migrate:fresh --seed
-# or, from the toolshop folder:
+docker exec -it toolshop-laravel-api-1 php artisan migrate:fresh --seed
+# or, from the .toolshop folder:
 docker compose -f docker-compose.prod.yml exec -T laravel-api php artisan migrate:fresh --seed
 ```
 
@@ -61,7 +68,7 @@ The customer accounts are in `performance/data/users.csv`. The admin account is 
 ## 5. Useful commands
 
 ```bash
-docker exec -it pst-laravel-api-1 tail -f storage/logs/laravel.log   # API errors during a run
+docker exec -it toolshop-laravel-api-1 tail -f storage/logs/laravel.log   # API errors during a run
 docker stats                                                          # CPU / memory per container during a run
 docker compose -f docker-compose.prod.yml down -v                     # stop and drop volumes
 ```
