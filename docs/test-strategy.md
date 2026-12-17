@@ -106,7 +106,8 @@ axe violation, keyboard failure and ZAP FAIL logged as a defect in `docs/defects
 |---|---|---|
 | Load generator and app on the same machine compete for CPU | Response times inflated, results not comparable | Record host specs; in CI the runner is fixed; watch JMeter CPU; compare runs only on the same host |
 | GitHub-hosted runners vary in speed | Flaky perf gate | Smoke gate uses generous limits; full runs are manual and compared on the same runner type |
-| Data growth between runs (carts, users) | Later runs slower | Reseed before each run |
+| Data growth between runs (carts, users) | Later runs slower | Reseed before each run with `docker/reseed.sh` |
+| API caches product responses for 5 min; a reseed changes all product IDs | Stale IDs give 404/422 errors that look like load failures | `docker/reseed.sh` clears the cache after seeding |
 | Only 3 seeded customer accounts | Login contention, unrealistic sessions | Acceptable for this scope; register more users in setup if needed |
 | API rate limiting or token expiry | Errors that are not capacity problems | Check `laravel.log` for 429 / auth errors before blaming capacity |
 | axe finds ~30–40 % of WCAG issues | False confidence | Keyboard tests and manual screen reader pass |

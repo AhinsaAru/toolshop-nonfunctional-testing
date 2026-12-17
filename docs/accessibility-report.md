@@ -90,7 +90,18 @@ That is why most pages pass on mobile.
 5. Point the mobile Filters toggle at the panel it opens (A11Y-006).
 6. Keep the axe suite in CI so these don't come back once fixed.
 
-## 7. Limits
+## 7. CI baseline
+
+The six logged defects are baselined in `accessibility/utils/known-issues.ts`, matched to their specific
+elements, so the Accessibility workflow is green and fails only on new violations. Known defects are
+listed as "known defect" annotations on each test in the Playwright report. The skip-link test is marked
+as an expected failure while A11Y-003 is open.
+
+- Recount everything for this report: `A11Y_STRICT=1 npx playwright test` (fails on every violation).
+- When a defect is fixed: remove its entry from `known-issues.ts` (or the `test.fail` line for A11Y-003)
+  and set the defect's Status to Closed.
+
+## 8. Limits
 
 Automated tools find roughly a third of WCAG issues. Not covered yet: manual
 screen reader passes, cognitive load, zoom to 400 % on every page.

@@ -48,7 +48,7 @@ npm test && npm run report
 ./lighthouse/run-lighthouse.sh        # reports in lighthouse/reports/
 ```
 
-Reseed between runs: `docker exec toolshop-laravel-api-1 php artisan migrate:fresh --seed`.
+Reseed between runs: `./docker/reseed.sh` (resets the database and clears the API cache, which holds product IDs for 5 minutes).
 
 ## Performance plans
 
@@ -70,7 +70,7 @@ Every setting is a JMeter property, so pass `-Jname=value` to change it.
 | P95, all requests | 1000 ms (login 1500, search and add-to-cart 1200) | `performance/config/thresholds.properties` |
 | Error rate | 1 % | same |
 | Stress | reported, never fails the build; prints the first SLA break by minute | `run-test.sh` |
-| axe | 0 WCAG 2.1 A/AA violations | `accessibility/tests/axe-pages.spec.ts` |
+| axe | 0 new WCAG 2.1 A/AA violations (logged defects are baselined) | `accessibility/utils/known-issues.ts` |
 | ZAP | no alert from a FAIL rule | `security/zap/rules.tsv` |
 | Lighthouse | accessibility and best practices ≥ 0.90, LCP ≤ 2.5 s, CLS ≤ 0.1 | `lighthouse/lighthouserc.json` |
 

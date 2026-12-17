@@ -36,6 +36,8 @@ wait_for() {
 # The API needs the database before seeding; retry the seed until MySQL accepts it.
 for i in $(seq 1 30); do
   if docker compose -f "$COMPOSE_FILE" exec -T laravel-api php artisan migrate:fresh --seed --force; then
+    # The API caches product responses for 5 minutes; stale entries would point at old product IDs.
+    docker compose -f "$COMPOSE_FILE" exec -T laravel-api php artisan cache:clear
     break
   fi
   echo "Seed attempt $i failed, retrying in 5s"

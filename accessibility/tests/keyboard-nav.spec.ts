@@ -56,6 +56,9 @@ test.describe('keyboard navigation', () => {
   });
 
   test('first Tab stop is a skip link to the main content (2.4.1)', async ({ page }) => {
+    // Known defect A11Y-003: Toolshop has no skip link. Expected to fail; when this test starts
+    // "unexpectedly passing", the defect is fixed: remove this line and close A11Y-003.
+    test.fail(process.env.A11Y_STRICT !== '1', 'Known defect A11Y-003: no skip link');
     await page.keyboard.press('Tab');
     const first = await focused(page);
     expect(first, 'nothing took focus on the first Tab').not.toBeNull();
