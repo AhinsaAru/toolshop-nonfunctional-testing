@@ -69,7 +69,7 @@ Every setting is a JMeter property, so pass `-Jname=value` to change it.
 |---|---|---|
 | P95, all requests | 1000 ms (login 1500, search and add-to-cart 1200) | `performance/config/thresholds.properties` |
 | Error rate | 1 % | same |
-| Stress | reported, never fails the build; prints the first SLA break by minute | `run-test.sh` |
+| Stress, spike | reported, never fail the build; print the first SLA break (stress, per minute) and recovery (spike, per 30 s) | `run-test.sh` |
 | axe | 0 new WCAG 2.1 A/AA violations (logged defects are baselined) | `accessibility/utils/known-issues.ts` |
 | ZAP | no alert from a FAIL rule | `security/zap/rules.tsv` |
 | Lighthouse | accessibility and best practices ≥ 0.90, LCP ≤ 2.5 s, CLS ≤ 0.1 | `lighthouse/lighthouserc.json` |

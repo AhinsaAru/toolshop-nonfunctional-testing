@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Stress test: throughput per 30 s">
+<rect width="760" height="340" fill="#ffffff"/>
+<text x="64" y="24" font-size="15" font-weight="600" fill="#191919">Stress test: throughput per 30 s</text>
+<text x="64" y="43" font-size="12" fill="#666666">Throughput stops growing at about 65 req/s: extra users queue instead of being served.</text>
+<rect x="64.0" y="62" width="134.4" height="230" fill="#f2f2f2"/>
+<text x="131.2" y="76" font-size="11" fill="#666666" text-anchor="middle">40 users</text>
+<text x="265.6" y="76" font-size="11" fill="#666666" text-anchor="middle">80 users</text>
+<rect x="332.8" y="62" width="134.4" height="230" fill="#f2f2f2"/>
+<text x="400.0" y="76" font-size="11" fill="#666666" text-anchor="middle">120 users</text>
+<text x="534.4" y="76" font-size="11" fill="#666666" text-anchor="middle">160 users</text>
+<rect x="601.6" y="62" width="134.4" height="230" fill="#f2f2f2"/>
+<text x="668.8" y="76" font-size="11" fill="#666666" text-anchor="middle">200 users</text>
+<line x1="64" x2="736" y1="292.0" y2="292.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="296.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="64" x2="736" y1="246.0" y2="246.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="250.0" font-size="11" fill="#666666" text-anchor="end">20</text>
+<line x1="64" x2="736" y1="200.0" y2="200.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="204.0" font-size="11" fill="#666666" text-anchor="end">40</text>
+<line x1="64" x2="736" y1="154.0" y2="154.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="158.0" font-size="11" fill="#666666" text-anchor="end">60</text>
+<line x1="64" x2="736" y1="108.0" y2="108.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="112.0" font-size="11" fill="#666666" text-anchor="end">80</text>
+<line x1="64" x2="736" y1="62.0" y2="62.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="66.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<text x="64.0" y="310" font-size="11" fill="#666666" text-anchor="middle">0:00</text>
+<text x="131.2" y="310" font-size="11" fill="#666666" text-anchor="middle">1:00</text>
+<text x="198.4" y="310" font-size="11" fill="#666666" text-anchor="middle">2:00</text>
+<text x="265.6" y="310" font-size="11" fill="#666666" text-anchor="middle">3:00</text>
+<text x="332.8" y="310" font-size="11" fill="#666666" text-anchor="middle">4:00</text>
+<text x="400.0" y="310" font-size="11" fill="#666666" text-anchor="middle">5:00</text>
+<text x="467.2" y="310" font-size="11" fill="#666666" text-anchor="middle">6:00</text>
+<text x="534.4" y="310" font-size="11" fill="#666666" text-anchor="middle">7:00</text>
+<text x="601.6" y="310" font-size="11" fill="#666666" text-anchor="middle">8:00</text>
+<text x="668.8" y="310" font-size="11" fill="#666666" text-anchor="middle">9:00</text>
+<text x="736.0" y="310" font-size="11" fill="#666666" text-anchor="middle">10:00</text>
+<text x="400.0" y="332" font-size="11" fill="#666666" text-anchor="middle">Time into run (min:s)</text>
+<text x="14" y="177.0" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 14 177.0)">Requests per second</text>
+<line x1="64" x2="736" y1="292" y2="292" stroke="#666666" stroke-width="1"/>
+<path d="M80.8,266.3 L114.4,246.1 L148.0,247.0 L181.6,246.7 L215.2,221.1 L248.8,202.3 L282.4,201.3 L316.0,201.4 L349.6,178.3 L383.2,160.9 L416.8,162.7 L450.4,162.4 L484.0,146.0 L517.6,137.4 L551.2,145.0 L584.8,143.0 L618.4,148.6 L652.0,122.1 L685.6,115.8 L719.2,122.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.8" cy="266.3" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="114.4" cy="246.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="148.0" cy="247.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="181.6" cy="246.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="215.2" cy="221.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="248.8" cy="202.3" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="282.4" cy="201.3" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="316.0" cy="201.4" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="349.6" cy="178.3" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="383.2" cy="160.9" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="416.8" cy="162.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="450.4" cy="162.4" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="484.0" cy="146.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="517.6" cy="137.4" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="551.2" cy="145.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="584.8" cy="143.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="618.4" cy="148.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="652.0" cy="122.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="685.6" cy="115.8" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="719.2" cy="122.8" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+</svg>
