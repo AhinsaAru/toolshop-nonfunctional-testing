@@ -21,6 +21,8 @@
 10023	FAIL	(Information Disclosure - Debug Error Messages)
 # Tokens or passwords in URLs end up in logs and Referer headers.
 10024	FAIL	(Information Disclosure - Sensitive Information in URL)
+# Except the Vite dev server's hot-reload socket URL (/?token=...), which only exists under `ng serve`.
+10024	OUTOFSCOPE	http://localhost:4200/\?token=.*
 # Server / X-Powered-By version banners: useful to attackers, but low impact. Report, do not block.
 10036	WARN	(Server Leaks Version Information via "Server" HTTP Response Header Field)
 10037	WARN	(Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s))

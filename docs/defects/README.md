@@ -22,3 +22,8 @@ Severity: **Critical** (blocks use or a group of users), **High** (major functio
 | [A11Y-004](A11Y-004-language-button-label-mismatch.md) | Language button's accessible name does not contain its visible text | Medium | Open |
 | [A11Y-005](A11Y-005-invalid-list-markup.md) | Lists contain elements other than list items | Low | Open |
 | [A11Y-006](A11Y-006-filters-toggle-broken-aria-controls.md) | Mobile Filters toggle points to an element that does not exist | Medium | Open |
+| [SEC-001](SEC-001-missing-csp.md) | No Content-Security-Policy header on the UI | Medium | Open |
+| [SEC-002](SEC-002-missing-clickjacking-protection.md) | UI can be framed by other sites (no clickjacking protection) | Medium | Open |
+| [SEC-003](SEC-003-missing-x-content-type-options.md) | X-Content-Type-Options header missing on UI and API | Low | Open |
+| [SEC-004](SEC-004-cors-wildcard.md) | API allows any origin (Access-Control-Allow-Origin: *) | Low | Open |
+| [PERF-001](PERF-001-layout-shift.md) | Pages shift while loading (CLS over budget) | Medium | Open |

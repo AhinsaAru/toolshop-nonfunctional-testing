@@ -9,7 +9,8 @@
 # Do not target host.docker.internal: Toolshop's UI dev server rejects that host name (403).
 # Set ZAP_NETWORK="" to run without host networking.
 #
-# Exit code: 0 clean or warnings only, 1 when any FAIL rule from rules.tsv fires.
+# Exit code: 0 clean or warnings only, 1 when a FAIL rule from rules.tsv fires that is not listed
+# as in progress in zap/progress.json (known, logged defects).
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -21,6 +22,8 @@ REPORT_DIR="$SCRIPT_DIR/zap/reports"
 
 mkdir -p "$REPORT_DIR"
 cp "$SCRIPT_DIR/zap/rules.tsv" "$REPORT_DIR/rules.tsv"
+# Known, logged issues: reported as FAIL-INPROG and do not fail the run. Remove an entry when it is fixed.
+cp "$SCRIPT_DIR/zap/progress.json" "$REPORT_DIR/progress.json"
 chmod 777 "$REPORT_DIR"   # the ZAP container runs as user zap and writes here
 
 NETWORK_ARGS=()
@@ -42,6 +45,7 @@ scan() {
     "$ZAP_IMAGE" zap-baseline.py \
       -t "$target" \
       -c rules.tsv \
+      -p progress.json \
       -m "$SPIDER_MINUTES" \
       -r "zap-$name.html" \
       -J "zap-$name.json" \
