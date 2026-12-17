@@ -27,6 +27,11 @@ jobs:
           cache: npm
           cache-dependency-path: accessibility/package-lock.json
 
+      - name: Enable ARM emulation (web and cron images are arm64-only)
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
       - name: Start Toolshop
         working-directory: .
         run: bash docker/start-toolshop.sh

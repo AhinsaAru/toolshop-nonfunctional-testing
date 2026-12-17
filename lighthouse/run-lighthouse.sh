@@ -4,6 +4,13 @@
 #
 # Env: UI_URL (http://localhost:4200), API_URL (http://localhost:8091), LHCI_VERSION (0.14.x)
 # is-on-https, redirects-http and uses-http2 are off in the config because the local target is plain HTTP.
+#
+# Budgets that fail the build: accessibility >= 0.90 and best practices >= 0.90.
+# Warnings only:
+#   - performance score, FCP, LCP, TBT: the local UI runs on the Angular dev server (unminified,
+#     uncompressed), so load-time numbers mostly measure the dev setup. Make LCP an error again
+#     when testing a production build.
+#   - CLS: known defect PERF-001 (docs/defects). Make it an error again once fixed.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
