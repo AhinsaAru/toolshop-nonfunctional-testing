@@ -1,10 +1,26 @@
 import { expect, test, type Page } from '@playwright/test';
+import type { AxeResults } from 'axe-core';
 import { countByImpact, formatViolations, scanPage } from '../utils/axe-helper';
+import { splitKnown } from '../utils/known-issues';
+
+/**
+ * Fail on any violation that is not a logged defect (see utils/known-issues.ts).
+ * A11Y_STRICT=1 fails on every violation, known or not, e.g. to recount for the report.
+ */
+function expectNoNewViolations(results: AxeResults, testInfo: import('@playwright/test').TestInfo) {
+  const strict = process.env.A11Y_STRICT === '1';
+  const { fresh, known } = strict ? { fresh: results.violations, known: [] } : splitKnown(results.violations);
+  for (const k of known) {
+    testInfo.annotations.push({ type: 'known defect', description: `${k.defect}: ${k.rule} (${k.nodes} element(s))` });
+  }
+  expect(fresh, formatViolations(fresh)).toEqual([]);
+}
 
 /**
  * WCAG 2.1 AA scan (tags wcag2a, wcag2aa, wcag21a, wcag21aa) of each key Toolshop page.
  * One test per page, so the report shows exactly which pages fail.
- * Any violation fails the test; log each one in docs/accessibility-report.md and docs/defects/.
+ * Any violation that is not already a logged defect fails the test; log new ones in docs/defects/
+ * and add them to utils/known-issues.ts once logged.
  */
 
 const API_URL = process.env.API_URL ?? 'http://localhost:8091';
@@ -40,7 +56,10 @@ const PAGES: PageCase[] = [
     path: '/',
     ready: '[data-test="search-caption"]',
     action: async (page) => {
-      await page.locator('[data-test="search-query"]').fill('hammer');
+      const query = page.locator('[data-test="search-query"]');
+      // On narrow screens the search box sits inside the collapsed Filters panel.
+      if (!(await query.isVisible())) await page.locator('[data-test="filters"]:visible').first().click();
+      await query.fill('hammer');
       await page.locator('[data-test="search-submit"]').click();
     },
   },
@@ -77,7 +96,7 @@ for (const p of PAGES) {
       description: `critical ${counts.critical}, serious ${counts.serious}, moderate ${counts.moderate}, minor ${counts.minor}`,
     });
 
-    expect(results.violations, formatViolations(results.violations)).toEqual([]);
+    expectNoNewViolations(results, testInfo);
   });
 }
 
@@ -86,5 +105,5 @@ test('login form errors are announced and tied to their fields', async ({ page }
   await page.locator('[data-test="login-submit"]').click();
   // Scan the page in its error state: error text must be programmatically linked (3.3.1, 4.1.2).
   const results = await scanPage(page, testInfo, 'login-errors');
-  expect(results.violations, formatViolations(results.violations)).toEqual([]);
+  expectNoNewViolations(results, testInfo);
 });

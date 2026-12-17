@@ -49,10 +49,13 @@ Run before every test run so results are comparable. Load tests create carts and
 ZAP posts forms, so data grows between runs.
 
 ```bash
-docker exec toolshop-laravel-api-1 php artisan migrate:fresh --seed
-# or, from the .toolshop folder:
-docker compose -f docker-compose.prod.yml exec -T laravel-api php artisan migrate:fresh --seed
+./docker/reseed.sh
 ```
+
+This runs `migrate:fresh --seed` and then `cache:clear`. **Always clear the cache after a reseed.**
+The API caches product list, detail and search responses for 5 minutes, and every reseed gives the
+products new IDs. Without `cache:clear` the API serves old IDs for up to 5 minutes, so product detail
+returns 404 and add-to-cart returns 422. A first 20-user load run failed with 4.9 % errors for exactly this reason.
 
 ## 4. Seeded accounts
 
