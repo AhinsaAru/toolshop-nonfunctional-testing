@@ -90,6 +90,10 @@ Every setting is a JMeter property, so pass `-Jname=value` to change it.
 | ZAP | no alert from a FAIL rule | `security/zap/rules.tsv` |
 | Lighthouse | accessibility and best practices ≥ 0.90 (fail); performance, SEO, LCP ≤ 2.5 s, CLS ≤ 0.1 (warn only, dev-server build) | `lighthouse/lighthouserc.json` |
 
+Proof that the gate fails the build: the same 5-user run passes with `p95_ms=1000` and fails with `p95_ms=1`
+("FAIL: Overall P95 79 ms > 1 ms", exit code 1). Screenshots in the
+[performance report](docs/performance-report.md#10-ci-gate-proof).
+
 `check-thresholds.py` can also be run by hand on any CSV JTL:
 
 ```bash

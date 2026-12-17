@@ -148,3 +148,23 @@ Each run's JTL and JMeter HTML dashboard are in `performance/results/<type>-<tim
 | Stress 40 → 200 | `stress-20261216-181539` |
 | Spike 20 → 160 (invalid: laptop slept mid-run) | `spike-20261216-182625` |
 | Spike 20 → 160 | `spike-20261217-094905` |
+
+## 10. CI gate proof
+
+The Performance workflow fails the build when P95 goes over the limit in
+`performance/config/thresholds.properties`. To show this, three manual runs used the same branch
+and the same load (`load`, 5 users, 60 s); only the overall limit changed:
+
+| Run | `p95_ms` | Overall P95 | Result |
+|---|---|---|---|
+| #4, #5 | 1000 | under 100 ms | pass |
+| #6 | 1 | 79 ms | **fail** (exit code 1) |
+
+![Performance runs: #6 failed, #4 and #5 passed](img/ci-gate-runs.png)
+
+Runs #1 and #2 on `main` failed for another reason: the arm64-only `web` and `cron` images could not start
+before QEMU emulation was added to the workflows.
+
+Run #6 log. Every request type passes its own limit; only the overall P95 (79 ms against 1 ms) fails:
+
+![Run #6: FAIL, overall P95 79 ms > 1 ms](img/ci-gate-fail-log.png)
