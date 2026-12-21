@@ -15,7 +15,7 @@ Local run on a 2-core / 4-thread laptop (Docker Desktop, 4 GB WSL 2), Toolshop s
 
 | Area | Result |
 |---|---|
-| Load (50 users, 10 min) | 5,894 requests, 0 errors, P95 97 ms, 19.8 req/s |
+| Load (50 users, 5 min) | 5,894 requests, 0 errors, P95 97 ms, 19.8 req/s |
 | Stress (40 → 200 users) | SLA held up to 120 users; P95 over 1 s from 160 users; throughput levels off at ~65 req/s (API CPU-bound) |
 | Spike (20 → 160 users) | P95 peaked at 5.7 s during the burst, 0 errors, back under 100 ms within 30 s |
 | Accessibility (10 pages, desktop + mobile) | 6 WCAG 2.1 AA defects (A11Y-001…006); 7 keyboard tests |
