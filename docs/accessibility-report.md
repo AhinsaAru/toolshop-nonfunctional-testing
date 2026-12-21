@@ -71,13 +71,22 @@ That is why most pages pass on mobile.
 | Categories menu: Enter opens, Escape closes, focus returns | 2.1.1 | PASS | |
 | Login form completed and submitted by keyboard | 2.1.1 | PASS | |
 
-## 5. Manual checks
+## 5. Status messages and image alt text
+
+Checked on 2026-12-21 by scripting Chrome with Playwright and inspecting the live page. This confirms the
+markup supports announcement; it does not confirm what a screen reader actually says.
 
 | Flow | Finding | WCAG | Defect |
 |---|---|---|---|
-| Login with wrong password: is the error announced? | _TBD_ | 3.3.1, 4.1.3 | |
-| Add to cart: is the confirmation announced? | _TBD_ | 4.1.3 | |
-| Product images: meaningful alt text? | _TBD_ | 1.1.1 | |
+| Login with wrong password: is the error exposed for announcement? | PASS (markup). "Invalid email or password" appears in an `aria-live="assertive"` region. The region is added together with its text, which some screen readers may miss | 3.3.1, 4.1.3 | |
+| Add to cart: is the confirmation exposed for announcement? | PASS (markup). "Product added to shopping cart." appears as `role="alert"` inside an `aria-live="polite"` container | 4.1.3 | |
+| Product images: meaningful alt text? | PASS. All 9 product images on the home page and 5 on the Combination Pliers page use the product name | 1.1.1 | |
+
+Observations, not logged as defects:
+
+- The password field is not marked as required in code (the email field is); its label does show `*`.
+- The home page hero image has the alt text "Banner", which says nothing useful. If decorative, use `alt=""`.
+- NVDA 2026.3.3 read the show-password button on the login page as just "button", which confirms A11Y-001.
 
 ## 6. Recommendations
 
